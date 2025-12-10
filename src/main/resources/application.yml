@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: renttrack-backend
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 20
+          fetch_size: 50
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/renttrack_db
+    username: renttrack_user
+    password: Shaila@12
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 20000
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: bhavesh.y.patil@outlook.com
+    password: Shaila@12
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  quartz:
+    job-store-type: memory
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: RentTrackScheduler
+            instanceId: AUTO
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+jwt:
+  secret: your-super-secret-jwt-key-change-this-in-production-environment-variable-12345678901234567890
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+file:
+  upload-dir: uploads/
+  allowed-extensions: pdf,jpg,jpeg,png,docx,doc
+
+logging:
+  level:
+    root: INFO
+    com.renttrack: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
